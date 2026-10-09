@@ -6,7 +6,7 @@
 	<dict>
 		<key>Alamofire.bundle/Info.plist</key>
 		<data>
-		QuUAG8HfsleYDqpsKPSyCCaa8fo=
+		clw8dM/wiRfDkkjna5jE43R7nQ0=
 		</data>
 		<key>Alamofire.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -14,7 +14,7 @@
 		</data>
 		<key>Assets.car</key>
 		<data>
-		SdxLUQ1MIVAxkadejTBw6kTtGqE=
+		KF5Ni5aJsCnTBl9RlOkAE4h9Uaw=
 		</data>
 		<key>Headers/AstraPayQrisSdk-Swift.h</key>
 		<data>
@@ -26,7 +26,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		ew9YdeV9FvuSAKvsll08s8PBPrQ=
+		6hy21+OpsnZfnVfO8zp672xWTiw=
 		</data>
 		<key>Inter-Black.ttf</key>
 		<data>
@@ -70,11 +70,11 @@
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		9dmuB+eHd6WXRbXAR09L6Y4kUf4=
+		LGy9quAnd/aM8HwmGMFW9QTx2NY=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		mL7T7yJMB0sIiC/sTtxLOUTI+QI=
+		ddbQHtbJq9c39PggRy6QYLi911w=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
@@ -82,11 +82,11 @@
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		mL7T7yJMB0sIiC/sTtxLOUTI+QI=
+		ddbQHtbJq9c39PggRy6QYLi911w=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		yqJiBV4Yj1no686AQ+77IPHgcok=
+		K12pz2H+mhUhQwblj/fR05a0g8U=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -139,7 +139,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GRMY/u9YuqRLrojs1yZg3pTwgLsRye6H6F2nP2gG/gU=
+			PlGR0F6U7ggTPQgVzGNFIrkV9MB6RZKzI/kl5VacUMo=
 			</data>
 		</dict>
 		<key>Alamofire.bundle/PrivacyInfo.xcprivacy</key>
@@ -153,7 +153,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nuimBOQGXvA4He/CRyCYWr4sskk9oB+yh6HUVrUQQMc=
+			K4AqwH9eg4xreCtaSNK+lBWOXQEaqTHFTIGvC6jsLos=
 			</data>
 		</dict>
 		<key>Headers/AstraPayQrisSdk-Swift.h</key>
@@ -244,14 +244,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			tY2BRYTWSyuFQWDeKQogclR5zy9HGWFQTVvcyBtxbds=
+			Av6f7TIhejljzd/U49rJh/MIS8Uxsq7r1xGVg9TkkWQ=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LK67gQFZauqww5EM9bQrXxR3oVe+02tEMGq5i0/5iqA=
+			zW5i3k5xNanmewUp8qBB6JXBEhblZ+of6uNnhF/df1w=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.swiftdoc</key>
@@ -265,14 +265,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			LK67gQFZauqww5EM9bQrXxR3oVe+02tEMGq5i0/5iqA=
+			zW5i3k5xNanmewUp8qBB6JXBEhblZ+of6uNnhF/df1w=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			18r69RAx2gPkIl8NPPH4Ksi1Y1knEP56Omzr4uoFX6M=
+			JktU/woZ5ZlM7p5GqQ6o9cwDre0OXxfhknzPZr0EHtQ=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
