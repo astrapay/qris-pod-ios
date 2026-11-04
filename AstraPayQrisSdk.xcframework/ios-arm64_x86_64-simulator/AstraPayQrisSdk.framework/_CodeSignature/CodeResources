@@ -6,7 +6,7 @@
 	<dict>
 		<key>Alamofire.bundle/Info.plist</key>
 		<data>
-		pwiFzGuiL0kvSMYYT4hT/dJ7Voo=
+		WcXfOEindozclQCoSeB041wHlPI=
 		</data>
 		<key>Alamofire.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -14,11 +14,11 @@
 		</data>
 		<key>Assets.car</key>
 		<data>
-		+lsa9cRbihG8VzStb+F9ZoU6TW8=
+		xekFEnB32Uz3Gwq0RHh9rpIN8A8=
 		</data>
 		<key>Headers/AstraPayQrisSdk-Swift.h</key>
 		<data>
-		XxzXBiE1h/8yuK8kdrJ9ni5Ofg8=
+		6dXosHmjGeBgO6fM4zgQjzwqQ58=
 		</data>
 		<key>Headers/AstraPayQrisSdk.h</key>
 		<data>
@@ -26,7 +26,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		H7GGqa9b0E8O83tK/XRYqOW+YI0=
+		JOLFSo0XuktHnCJ0T/aEdicF93s=
 		</data>
 		<key>Inter-Black.ttf</key>
 		<data>
@@ -70,59 +70,55 @@
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		Q+84EbJRKYlw2AoYXtIJBA+Xo+E=
+		y5jtSg6aGSUcmEmLtML1VksLvQg=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		dWCGcPob51uxf4txg5yTj610NtI=
+		qgCnF3OSuX5SXqXGMYV18RqE7TI=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		9v1CDAfmESLHHfdKR51ogA+gXBw=
+		/rdL3WXtkQM1xc/a7358OjuEm/Y=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		dWCGcPob51uxf4txg5yTj610NtI=
+		qgCnF3OSuX5SXqXGMYV18RqE7TI=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		+SDPHgmHjSNCJgUjFerLyWRhrYk=
+		6OSyxJUzgs5Vuc6fVzfILPwlrqc=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		Q+84EbJRKYlw2AoYXtIJBA+Xo+E=
+		y5jtSg6aGSUcmEmLtML1VksLvQg=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		NHPWcAzLwtWj2EMIabqXd8jYmp4=
+		M1klfPfGSpZ2Mxkd+iUdLYzNtmw=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		7xqN0pMRTVl5WE6kCimxON6GSes=
+		aK5Rtjam0BuYkWHY9rvzoECDqCw=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		NHPWcAzLwtWj2EMIabqXd8jYmp4=
+		M1klfPfGSpZ2Mxkd+iUdLYzNtmw=
 		</data>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		3o/u7o5dl6ikgPk17HxRAUx1gEw=
+		05pmyxRrhZrcC539QumkiKtgmio=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
-		gRW1yh8DYqF2i6KDIjq0YFows3s=
+		plFBiZ4BDkhabk342PXyDNZN2Jg=
 		</data>
 		<key>README.md</key>
 		<data>
 		3QGWgLH+TyBKn3j2LRbyOMQWtIA=
 		</data>
-		<key>ToastView.nib/objects-14.0+.nib</key>
+		<key>ToastView.nib</key>
 		<data>
-		5GRQElFVS1nZKuyinY2ojyHFHLA=
-		</data>
-		<key>ToastView.nib/runtime.nib</key>
-		<data>
-		bZjpfiwr9hrU8MKfQFLSUiLc04A=
+		fkRZ8urha9zZ6zfp5ZIIRX2EVoM=
 		</data>
 		<key>failedLottie.json</key>
 		<data>
@@ -159,7 +155,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Q1rqAQ5FLSyJOhbLz01hJWVNF5aTtFGkmq+FrjDCqfw=
+			ZPRbo8rvlegBCc9oVTfPrP8/bNRg5iRan0elUKJV2MQ=
 			</data>
 		</dict>
 		<key>Alamofire.bundle/PrivacyInfo.xcprivacy</key>
@@ -173,14 +169,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			hxtZp77vB7MLeU1lA6GE3t3Tu+fCvFmvTC14QeBcFBQ=
+			Axdevj88QMSYhXedqN+ScrmN4a5EU35NkPGkOF0qQYA=
 			</data>
 		</dict>
 		<key>Headers/AstraPayQrisSdk-Swift.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/SKm7fz4yF9ancIARMpacOjj7YcOKB8N/pd1KvJDGmc=
+			vYRgTJdZW+1WK8NqjTDLDXPY2zHFuSi+FXGGPd/0hZw=
 			</data>
 		</dict>
 		<key>Headers/AstraPayQrisSdk.h</key>
@@ -264,77 +260,77 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ihiaZxWa7YOjlWCLPZSmajiXv8Y7/tvqh6VjOcqhShY=
+			OQ+5NiyxhrHL38ZSFG56arbkYZm9Q+4inX0veQzpE8Y=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZfNF5lHpZTIzrqBHadG2EqPxGUBN3sUIOYRW4d+j/xc=
+			Ij/ri53gVcuEqDtakyV0BojKe9o2h8mY+II3tc8j6xg=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			NkEZKh6fJ4guo25LOvo1itRRYZ4NY4rxN7iEh8iuO84=
+			9rkznudhFTNykVH933TkElZFJ/D/eoeWqRyszzbhJv0=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZfNF5lHpZTIzrqBHadG2EqPxGUBN3sUIOYRW4d+j/xc=
+			Ij/ri53gVcuEqDtakyV0BojKe9o2h8mY+II3tc8j6xg=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ehBvStoPIpEB9tuOw4yn+6qB+FzGPoOK8W+jHuU3qms=
+			w4c4HEkE8o3hwr62PBqs+GxCn1ax36lnQjxsu27Vo28=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ihiaZxWa7YOjlWCLPZSmajiXv8Y7/tvqh6VjOcqhShY=
+			OQ+5NiyxhrHL38ZSFG56arbkYZm9Q+4inX0veQzpE8Y=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kulFZXHXZWsjPmIeGAmntvjZWIIgnvbyFfrjUr6EXoc=
+			yL73kugdg/HXReOWwb3CIyYJ5xoEW97B6i1M9Ni5DHk=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			+EhiUZzMrkssQY+D9AFEZtz3oXdB4sEgx9LlvFhsdW8=
+			uGVqkD1Xwec4b9fkGtg9QmEFk7BB+SgS/4hDXjHOQJc=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kulFZXHXZWsjPmIeGAmntvjZWIIgnvbyFfrjUr6EXoc=
+			yL73kugdg/HXReOWwb3CIyYJ5xoEW97B6i1M9Ni5DHk=
 			</data>
 		</dict>
 		<key>Modules/AstraPayQrisSdk.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ULPlDN3t5bvUJXVzvYbLxgvN1IZAqR67NiSpp7DGWYk=
+			Jk95/lkLBqUxMVa/HGS7oo8qREkUWUWsQnZB5zeU2rU=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			uQ8IR9itDDCafzdtBSUJ0H9jCj03EPnkS5QxqWPA7cA=
+			RzSqGHLFSxPebg1ojd7i14uDoJtIEE6gzAzUSEZoEQU=
 			</data>
 		</dict>
 		<key>README.md</key>
@@ -344,18 +340,11 @@
 			CKfU6Dm/TB+sCBJo3vtBxZttef9zgQuGkGZb87Fs7CQ=
 			</data>
 		</dict>
-		<key>ToastView.nib/objects-14.0+.nib</key>
+		<key>ToastView.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zZNKpmmbKILhMekp+2Nx5ueaw05ZNC9Xz6usUH+0v5g=
-			</data>
-		</dict>
-		<key>ToastView.nib/runtime.nib</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Gc8SM80cieksJ7OKNaKYm2hS05BVSDwFZCcMxWku3EA=
+			oh7RIfF4w5JBVGTtu7MRFo9Ybno4IJC8nQqWDv8Tz/4=
 			</data>
 		</dict>
 		<key>failedLottie.json</key>
