@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "astrapay-qris"
-  spec.version = "2.0.4"
+  spec.version = "2.0.5"
   spec.summary      = "AstraPay Qris SDK"
 
   spec.description  = <<-DESC
