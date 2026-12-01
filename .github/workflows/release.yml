@@ -1,4 +1,4 @@
-name: Build and release QRIS XCFramework
+name: Publish QRIS XCFramework
 
 on:
   workflow_dispatch:
@@ -7,10 +7,25 @@ on:
         description: 'Full 40-character commit SHA from astrapay/qris-sdk-ios'
         required: true
         type: string
-      version:
-        description: 'New semantic version, for example 2.0.6'
+      source_run_id:
+        description: 'Successful qris-sdk-ios Actions run ID that uploaded the XCFramework'
         required: true
         type: string
+      source_run_attempt:
+        description: 'Actions run attempt number'
+        required: true
+        type: string
+      version:
+        description: 'Release version, for example 2.0.6 or 0.0.0-test.123.1'
+        required: true
+        type: string
+      target_branch:
+        description: 'Distribution branch for the artifact'
+        required: true
+        type: choice
+        options:
+          - daily/ap-rahman
+          - master
   repository_dispatch:
     types:
       - qris_sdk_release
@@ -23,31 +38,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  package:
-    runs-on: macos-latest
-    timeout-minutes: 60
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Validate release inputs
         env:
           SOURCE_COMMIT: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
+          SOURCE_RUN_ID: ${{ github.event.client_payload.source_run_id || inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.event.client_payload.source_run_attempt || inputs.source_run_attempt }}
           RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
-          TARGET_BRANCH: ${{ github.event.client_payload.target_branch || github.ref_name }}
+          TARGET_BRANCH: ${{ github.event.client_payload.target_branch || inputs.target_branch || github.ref_name }}
+          ARTIFACT_NAME: ${{ github.event.client_payload.artifact_name || format('qris-xcframework-{0}-{1}', github.event.client_payload.source_run_id || inputs.source_run_id, github.event.client_payload.source_run_attempt || inputs.source_run_attempt) }}
           REF_TYPE: ${{ github.ref_type }}
         run: |
           [[ "$REF_TYPE" == "branch" ]] || { echo 'Choose a branch for the release.' >&2; exit 1; }
-          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo 'Provide a full lowercase commit SHA.' >&2; exit 1; }
-          [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] || { echo 'Provide a semantic version (for example 2.0.6 or 0.0.0-test.123.1).' >&2; exit 1; }
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo 'Provide a full lowercase source commit SHA.' >&2; exit 1; }
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'Provide a numeric source Actions run ID.' >&2; exit 1; }
+          [[ "$SOURCE_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || { echo 'Provide a positive source Actions run attempt.' >&2; exit 1; }
+          [[ "$ARTIFACT_NAME" == "qris-xcframework-$SOURCE_RUN_ID-$SOURCE_RUN_ATTEMPT" ]] || { echo 'Artifact name does not match the source run.' >&2; exit 1; }
+          [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] || { echo 'Provide a semantic version.' >&2; exit 1; }
           [[ "$TARGET_BRANCH" == "master" || "$TARGET_BRANCH" == "daily/ap-rahman" ]] || { echo 'Release target must be master or daily/ap-rahman.' >&2; exit 1; }
           if [[ "$RELEASE_VERSION" == *-* ]]; then
             [[ "$TARGET_BRANCH" == "daily/ap-rahman" ]] || { echo 'Prerelease versions can only publish to daily/ap-rahman.' >&2; exit 1; }
           else
             [[ "$TARGET_BRANCH" == "master" ]] || { echo 'Stable versions can only publish to master.' >&2; exit 1; }
           fi
-      - name: Check out distribution repository
+
+      - name: Check out distribution branch
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event.client_payload.target_branch || github.ref }}
+          ref: ${{ github.event.client_payload.target_branch || inputs.target_branch || github.ref }}
+
       - name: Check that the version tag is new
         env:
           RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
@@ -56,97 +79,51 @@ jobs:
             echo "Tag $RELEASE_VERSION already exists." >&2
             exit 1
           fi
-      - name: Check out the QRIS source commit
-        uses: actions/checkout@v4
+
+      - name: Download built XCFramework from qris-sdk-ios
+        uses: actions/download-artifact@v4
         with:
+          name: ${{ github.event.client_payload.artifact_name || format('qris-xcframework-{0}-{1}', github.event.client_payload.source_run_id || inputs.source_run_id, github.event.client_payload.source_run_attempt || inputs.source_run_attempt) }}
+          path: .build/source-artifact
           repository: astrapay/qris-sdk-ios
-          ref: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
-          token: ${{ secrets.QRIS_SOURCE_READ_TOKEN }}
-          path: .build/qris-source
-          persist-credentials: false
-      - name: Show Xcode and SDK versions
-        run: |
-          xcodebuild -version
-          xcodebuild -showsdks
-      - name: Install pinned Tuist
-        uses: jdx/mise-action@v5
-        with:
-          working_directory: .build/qris-source/TuistProject
-      - name: Generate QRIS project with locked dependencies
+          run-id: ${{ github.event.client_payload.source_run_id || inputs.source_run_id }}
+          github-token: ${{ secrets.QRIS_SOURCE_READ_TOKEN }}
+
+      - name: Stage artifact and release metadata
         env:
           SOURCE_COMMIT: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
-        working-directory: .build/qris-source/TuistProject
-        run: |
-          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
-          test -f .package.resolved
-          cp .package.resolved "$RUNNER_TEMP/qris-package-lock.json"
-          mise exec -- tuist generate --no-open
-          python3 verify-package-lock.py "$RUNNER_TEMP/qris-package-lock.json" .package.resolved AstraPayQrisSdk.xcworkspace/xcshareddata/swiftpm/Package.resolved
-          xcodebuild -resolvePackageDependencies \
-            -workspace AstraPayQrisSdk.xcworkspace \
-            -scheme AstraPayQrisSdk \
-            -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/.build/SourcePackages" \
-            -onlyUsePackageVersionsFromResolvedFile
-      - name: Run QRIS unit tests
-        working-directory: .build/qris-source/TuistProject
-        run: |
-          SIMULATOR_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; versions=sorted((k for k in d if k.startswith("com.apple.CoreSimulator.SimRuntime.iOS-")), key=lambda k: tuple(map(int,k.rsplit("iOS-",1)[1].split("-"))), reverse=True); print(next((v["udid"] for k in versions for v in d[k] if v["name"].startswith("iPhone") and v.get("isAvailable")), ""))')
-          test -n "$SIMULATOR_ID" || { echo 'No iPhone simulator available.' >&2; exit 1; }
-          xcodebuild test -workspace AstraPayQrisSdk.xcworkspace -scheme AstraPayQrisSdk \
-            -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/.build/SourcePackages" \
-            -disableAutomaticPackageResolution \
-            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" CODE_SIGNING_ALLOWED=NO
-      - name: Build XCFramework
-        env:
-          QRIS_SOURCE_DIR: ${{ github.workspace }}/.build/qris-source
-          DEBUG_SYMBOLS_DIR: ${{ github.workspace }}/.build/release-symbols
-        run: ./build_xcframework.sh
-      - name: Validate framework
-        run: python3 scripts/validate_xcframework.py
-      - name: Build consuming app for simulator
-        run: |
-          xcodebuild build -project ReleaseSmokeApp/ReleaseSmokeApp.xcodeproj \
-            -scheme ReleaseSmokeApp -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath .build/smoke-simulator CODE_SIGNING_ALLOWED=NO
-      - name: Build consuming app for device
-        run: |
-          xcodebuild build -project ReleaseSmokeApp/ReleaseSmokeApp.xcodeproj \
-            -scheme ReleaseSmokeApp -destination 'generic/platform=iOS' \
-            -derivedDataPath .build/smoke-device CODE_SIGNING_ALLOWED=NO
-      - name: Write release metadata
-        env:
-          SOURCE_COMMIT: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
+          SOURCE_RUN_ID: ${{ github.event.client_payload.source_run_id || inputs.source_run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ github.event.client_payload.source_run_attempt || inputs.source_run_attempt }}
           RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
+          TARGET_BRANCH: ${{ github.event.client_payload.target_branch || inputs.target_branch || github.ref_name }}
         run: |
+          test -d .build/source-artifact/AstraPayQrisSdk.xcframework || { echo 'The source run artifact has no XCFramework.' >&2; exit 1; }
+          test -f .build/source-artifact/RELEASE_METADATA.json || { echo 'The source run artifact has no build metadata.' >&2; exit 1; }
           python3 - <<'PY'
-          import hashlib, json, os, subprocess
+          import json, os
           from pathlib import Path
-          metadata = {
-              'version': os.environ['RELEASE_VERSION'],
+          metadata_path = Path('.build/source-artifact/RELEASE_METADATA.json')
+          metadata = json.loads(metadata_path.read_text())
+          expected = {
               'source_commit': os.environ['SOURCE_COMMIT'],
-              'xcode': subprocess.check_output(['xcodebuild', '-version'], text=True).strip(),
-              'source_repository': 'https://github.com/astrapay/qris-sdk-ios',
-              'tuist': subprocess.check_output(['mise', 'exec', '--', 'tuist', 'version'], cwd='.build/qris-source/TuistProject', text=True).strip(),
-              'package_lock_sha256': hashlib.sha256(Path(os.environ['RUNNER_TEMP'], 'qris-package-lock.json').read_bytes()).hexdigest(),
+              'source_run_id': os.environ['SOURCE_RUN_ID'],
+              'source_run_attempt': os.environ['SOURCE_RUN_ATTEMPT'],
           }
-          Path('RELEASE_METADATA.json').write_text(json.dumps(metadata, indent=2) + '\n')
+          for key, value in expected.items():
+              if str(metadata.get(key)) != value:
+                  raise SystemExit(f'Source artifact {key} does not match the release request')
+          metadata['version'] = os.environ['RELEASE_VERSION']
+          metadata['target_branch'] = os.environ['TARGET_BRANCH']
+          metadata_path.write_text(json.dumps(metadata, indent=2) + '\n')
           PY
-      - name: Upload framework and symbols
-        uses: actions/upload-artifact@v4
-        with:
-          name: qris-xcframework-${{ github.event.client_payload.version || inputs.version }}
-          path: |
-            AstraPayQrisSdk.xcframework
-            .build/release-symbols
-            RELEASE_METADATA.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 90
-      - name: Publish binary and version tag
-        if: ${{ github.event_name == 'repository_dispatch' }}
+          rm -rf AstraPayQrisSdk.xcframework
+          cp -a .build/source-artifact/AstraPayQrisSdk.xcframework ./AstraPayQrisSdk.xcframework
+          cp .build/source-artifact/RELEASE_METADATA.json RELEASE_METADATA.json
+
+      - name: Publish artifact and version tag
         env:
-          RELEASE_VERSION: ${{ github.event.client_payload.version }}
-          RELEASE_BRANCH: ${{ github.event.client_payload.target_branch }}
+          RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
+          RELEASE_BRANCH: ${{ github.event.client_payload.target_branch || inputs.target_branch || github.ref_name }}
         run: |
           python3 - <<'PY'
           import os, re
@@ -154,7 +131,7 @@ jobs:
           path = Path('astrapay-qris.podspec')
           contents = path.read_text()
           contents, count = re.subn(r'(?m)^(\s*spec\.version\s*=\s*)"[^"]+"',
-                                     lambda m: m.group(1) + '"' + os.environ['RELEASE_VERSION'] + '"', contents)
+                                     lambda match: match.group(1) + '"' + os.environ['RELEASE_VERSION'] + '"', contents)
           if count != 1:
               raise SystemExit('Could not update the podspec version exactly once')
           path.write_text(contents)
