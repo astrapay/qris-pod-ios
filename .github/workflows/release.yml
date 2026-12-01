@@ -11,11 +11,9 @@ on:
         description: 'New semantic version, for example 2.0.6'
         required: true
         type: string
-      publish:
-        description: 'Commit the binary and create the version tag after validation'
-        required: true
-        default: false
-        type: boolean
+  repository_dispatch:
+    types:
+      - qris_sdk_release
 
 permissions:
   contents: write
@@ -31,8 +29,8 @@ jobs:
     steps:
       - name: Validate release inputs
         env:
-          SOURCE_COMMIT: ${{ inputs.source_commit }}
-          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_COMMIT: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
+          RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
           REF_TYPE: ${{ github.ref_type }}
         run: |
           [[ "$REF_TYPE" == "branch" ]] || { echo 'Choose a branch for the release.' >&2; exit 1; }
@@ -44,7 +42,7 @@ jobs:
           fetch-depth: 0
       - name: Check that the version tag is new
         env:
-          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
         run: |
           if git rev-parse --verify --quiet "refs/tags/$RELEASE_VERSION" >/dev/null; then
             echo "Tag $RELEASE_VERSION already exists." >&2
@@ -54,7 +52,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: astrapay/qris-sdk-ios
-          ref: ${{ inputs.source_commit }}
+          ref: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
           token: ${{ secrets.QRIS_SOURCE_READ_TOKEN }}
           path: .build/qris-source
           persist-credentials: false
@@ -68,7 +66,7 @@ jobs:
           working_directory: .build/qris-source/TuistProject
       - name: Generate QRIS project with locked dependencies
         env:
-          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          SOURCE_COMMIT: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
         working-directory: .build/qris-source/TuistProject
         run: |
           test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
@@ -109,8 +107,8 @@ jobs:
             -derivedDataPath .build/smoke-device CODE_SIGNING_ALLOWED=NO
       - name: Write release metadata
         env:
-          SOURCE_COMMIT: ${{ inputs.source_commit }}
-          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_COMMIT: ${{ github.event.client_payload.source_commit || inputs.source_commit }}
+          RELEASE_VERSION: ${{ github.event.client_payload.version || inputs.version }}
         run: |
           python3 - <<'PY'
           import hashlib, json, os, subprocess
@@ -128,7 +126,7 @@ jobs:
       - name: Upload framework and symbols
         uses: actions/upload-artifact@v4
         with:
-          name: qris-xcframework-${{ inputs.version }}
+          name: qris-xcframework-${{ github.event.client_payload.version || inputs.version }}
           path: |
             AstraPayQrisSdk.xcframework
             .build/release-symbols
@@ -137,9 +135,9 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Publish binary and version tag
-        if: ${{ inputs.publish }}
+        if: ${{ github.event_name == 'repository_dispatch' }}
         env:
-          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_VERSION: ${{ github.event.client_payload.version }}
           RELEASE_BRANCH: ${{ github.ref_name }}
         run: |
           python3 - <<'PY'
