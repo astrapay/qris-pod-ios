@@ -59,10 +59,8 @@ jobs:
           [[ "$ARTIFACT_NAME" == "qris-xcframework-$SOURCE_RUN_ID-$SOURCE_RUN_ATTEMPT" ]] || { echo 'Artifact name does not match the source run.' >&2; exit 1; }
           [[ "$RELEASE_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] || { echo 'Provide a semantic version.' >&2; exit 1; }
           [[ "$TARGET_BRANCH" == "master" || "$TARGET_BRANCH" == "daily/ap-rahman" ]] || { echo 'Release target must be master or daily/ap-rahman.' >&2; exit 1; }
-          if [[ "$RELEASE_VERSION" == *-* ]]; then
-            [[ "$TARGET_BRANCH" == "daily/ap-rahman" ]] || { echo 'Prerelease versions can only publish to daily/ap-rahman.' >&2; exit 1; }
-          else
-            [[ "$TARGET_BRANCH" == "master" ]] || { echo 'Stable versions can only publish to master.' >&2; exit 1; }
+          if [[ "$TARGET_BRANCH" == "master" ]]; then
+            [[ "$RELEASE_VERSION" != *-* ]] || { echo 'Only stable versions can publish to master.' >&2; exit 1; }
           fi
 
       - name: Check out distribution branch
