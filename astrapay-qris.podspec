@@ -1,7 +1,7 @@
 Pod::Spec.new do |spec|
 
   spec.name         = "astrapay-qris"
-  spec.version = "1.0.32"
+  spec.version = "2.0.4"
   spec.summary      = "AstraPay Qris SDK"
 
   spec.description  = <<-DESC
@@ -24,7 +24,7 @@ AstraPay Qris SDK simplifies the integration of QRIS payments and top-up functio
   spec.source       = { :git => "https://github.com/astrapay/qris-pod-ios.git", :tag => spec.version.to_s }
 
   
-  spec.ios.deployment_target     = '11.0'
+  spec.ios.deployment_target     = '15.0'
 
   spec.swift_version        = "5.3"
   spec.vendored_frameworks  = 'AstraPayQrisSdk.xcframework'
